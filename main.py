@@ -1,3 +1,5 @@
+"""make.fun program/v1 entry emitting a single-line meeting excuse (1-140 characters)."""
+
 import os
 from pathlib import Path
 
@@ -20,6 +22,8 @@ def resolve_output_dir() -> Path:
 
 def main() -> None:
     """Write the excuse to entry.txt and print it to stdout."""
+    if not EXCUSE or len(EXCUSE) > 140:
+        raise SystemExit(f"Excuse must be 1-140 characters, got {len(EXCUSE)}")
     output_dir = resolve_output_dir()
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(f"{EXCUSE}\n", encoding="utf-8")
